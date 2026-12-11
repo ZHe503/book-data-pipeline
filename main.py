@@ -1,46 +1,49 @@
 import requests
 import csv
+import sys
 
 
 book = input("Whats the title of the book")
 
-r = requests.get(f"https://openlibrary.org/search.json?q={book}")
+r = requests.get(
+    "https://openlibrary.org/search.json",
+    params={"q": book},
+    timeout=10,
+)
 
-if r.status_code != 200:
-    print("This book doesnt exist")
+r.raise_for_status()
 
-else:
-    data = r.json()
+data = r.json()
 
-    books = data["docs"]
+books = data["docs"]
 
-    if not books:
-        print("No books found for:")
+if not books:
+    print(f"No books found for {book} ")
+    sys.exit()
+
+books_data = []
+
+for i in books[:5]:  # Limit to first 5 books
+
+    title = i.get("title", "Unknown")
+
+    authors = i.get("author_name")
+    if authors:
+        author = authors[0]
     else:
-        books_data = []
+        author = "Unknown"
 
-        for i in range(5):
-            book = books[i]
+    year = i.get("first_publish_year", "Unknown")
 
-            title = book.get("title", "Unknown")
+    book_data = {
+        "title": title,
+        "author": author,
+        "year": year
+    }
 
-            authors = book.get("author_name")
-            if authors:
-                author = authors[0]
-            else:
-                author = "Unknown"
+    books_data.append(book_data)
 
-            year = book.get("first_publish_year", "Unknown")
-
-            book_data = {
-                "title": title,
-                "author": author,
-                "year": year
-            }
-
-            books_data.append(book_data)
-
-        print(books_data)
+print(books_data)
 
 
 with open("books.csv", "w", newline="") as file:

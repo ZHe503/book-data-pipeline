@@ -1,6 +1,6 @@
 # Book Data Pipeline
 
-A small python project that pulls an apipulls book data from the Open Library Api, processes the returned JSON daata, handles missing valuues, and stores cleaned results in a CSV file.
+A small Python project that pulls an API pulls book data from the Open Library Api, processes the returned JSON data, handles missing values, and stores cleaned results in a CSV file.
 
 ## Features
 
@@ -15,10 +15,3 @@ A small python project that pulls an apipulls book data from the Open Library Ap
 - Requests
 - Open Library API
 - Git and GitHub
-
-## Planned Improvements
-
-- Store data in a SQLite database
-- Query the data using SQL
-- Containerise the application with Docker
-- Add automated testing and CI using GitHub Actions
