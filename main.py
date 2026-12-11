@@ -61,7 +61,12 @@ def save_books_to_csv(books_data, filename):
 def main():
     query = input("Whats the title of the book: ")
 
-    books = fetch_books(query)
+    try:
+        books = fetch_books(query)
+
+    except requests.RequestException as e:
+        print(f"Error fetching books: {e}")
+        return
 
     if not books:
         print(f"No books found for {query}")
