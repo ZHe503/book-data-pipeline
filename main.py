@@ -23,8 +23,7 @@ if not books:
 
 books_data = []
 
-for i in books[:5]:  # Limit to first 5 books
-    book = books[i]
+for book in books[:5]:  # Limit to first 5 books
 
     title = book.get("title", "Unknown")
 
