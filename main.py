@@ -4,7 +4,13 @@ import csv
 
 book = input("Whats the title of the book")
 
-r = requests.get(f"https://openlibrary.org/search.json?q={book}")
+r = requests.get(
+    "https://openlibrary.org/search.json",
+    params={"q": book},
+    timeout=10,
+)
+
+r.raise_for_status()
 
 if r.status_code != 200:
     print("This book doesnt exist")
