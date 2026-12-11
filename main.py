@@ -23,17 +23,17 @@ if not books:
 
 books_data = []
 
-for book in books[:5]:  # Limit to first 5 books
+for i in books[:5]:  # Limit to first 5 books
 
-    title = book.get("title", "Unknown")
+    title = i.get("title", "Unknown")
 
-    authors = book.get("author_name")
+    authors = i.get("author_name")
     if authors:
         author = authors[0]
     else:
         author = "Unknown"
 
-    year = book.get("first_publish_year", "Unknown")
+    year = i.get("first_publish_year", "Unknown")
 
     book_data = {
         "title": title,
