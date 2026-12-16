@@ -13,7 +13,7 @@ def fetch_books(query):
     r.raise_for_status()
 
     data = r.json()
-    books = data["docs"]
+    books = data.get("docs", [])
 
     return books
 
