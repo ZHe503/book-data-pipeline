@@ -76,7 +76,7 @@ def main():
 
     print(books_data)
 
-    save_books_to_csv(books_data, "books.csv")
+    save_books_to_csv(books_data, "output/books.csv")
 
 
 if __name__ == "__main__":
