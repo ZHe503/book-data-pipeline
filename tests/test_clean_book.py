@@ -5,7 +5,7 @@ def test_clean_book_full_record():
     raw = {
         "title": "Dune",
         "author_name": ["Frank Herbert", "Someone Else"],
-        "first_publish_year": 1966,
+        "first_publish_year": 1965,
     }
 
     result = clean_book(raw)
